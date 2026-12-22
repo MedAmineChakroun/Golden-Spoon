@@ -3,16 +3,16 @@
     "model": "menu.category",
     "pk": 1,
     "fields": {
-      "name": "Starters",
-      "description": "A little something to begin"
+      "name": "Nigiri & Sashimi",
+      "description": "Fresh fish, sliced and served with care"
     }
   },
   {
     "model": "menu.category",
     "pk": 2,
     "fields": {
-      "name": "Mains",
-      "description": "Seasonal plates from our kitchen"
+      "name": "Maki & Rolls",
+      "description": "Hand-rolled favorites made fresh"
     }
   },
   {
@@ -20,7 +20,7 @@
     "pk": 3,
     "fields": {
       "name": "Desserts",
-      "description": "A sweet finish"
+      "description": "A sweet finish to your meal"
     }
   },
   {
@@ -28,10 +28,10 @@
     "pk": 1,
     "fields": {
       "category": 1,
-      "name": "Burrata & Heirloom Tomato",
-      "description": "Creamy burrata, ripe tomatoes, basil oil, and toasted sourdough.",
-      "price": "13.50",
-      "image_url": "https://images.unsplash.com/photo-1608039829572-78524f79c4c7?auto=format&fit=crop&w=900&q=80",
+      "name": "Salmon Nigiri (6 pieces)",
+      "description": "Fresh salmon over seasoned rice, served with wasabi and soy.",
+      "price": "9.50",
+      "image_url": "https://images.unsplash.com/photo-1563612116625-3012372fccce?auto=format&fit=crop&w=900&q=80",
       "is_available": true,
       "created_at": "2026-01-01T12:00:00Z"
     }
@@ -40,11 +40,11 @@
     "model": "menu.menuitem",
     "pk": 2,
     "fields": {
-      "category": 1,
-      "name": "Roasted Carrot Hummus",
-      "description": "Smoky carrots, whipped chickpeas, herb salad, and warm flatbread.",
-      "price": "10.00",
-      "image_url": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=80",
+      "category": 2,
+      "name": "Tuna Maki (8 pieces)",
+      "description": "Tuna and seasoned rice wrapped in crisp nori.",
+      "price": "8.00",
+      "image_url": "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?auto=format&fit=crop&w=900&q=80",
       "is_available": true,
       "created_at": "2026-01-01T12:00:00Z"
     }
@@ -54,10 +54,10 @@
     "pk": 3,
     "fields": {
       "category": 2,
-      "name": "Herb-Roasted Chicken",
-      "description": "Free-range chicken, crushed potatoes, seasonal greens, and pan jus.",
-      "price": "24.00",
-      "image_url": "https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=900&q=80",
+      "name": "California Roll (8 pieces)",
+      "description": "Crab, avocado, and cucumber rolled in seasoned rice.",
+      "price": "10.50",
+      "image_url": "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=900&q=80",
       "is_available": true,
       "created_at": "2026-01-01T12:00:00Z"
     }
@@ -67,10 +67,10 @@
     "pk": 4,
     "fields": {
       "category": 2,
-      "name": "Wild Mushroom Risotto",
-      "description": "Slow-stirred Arborio rice, forest mushrooms, parmesan, and thyme.",
-      "price": "21.00",
-      "image_url": "https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&w=900&q=80",
+      "name": "Dragon Roll (8 pieces)",
+      "description": "Shrimp tempura, avocado, cucumber, and a sweet eel glaze.",
+      "price": "14.00",
+      "image_url": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=900&q=80",
       "is_available": true,
       "created_at": "2026-01-01T12:00:00Z"
     }
@@ -79,11 +79,11 @@
     "model": "menu.menuitem",
     "pk": 5,
     "fields": {
-      "category": 3,
-      "name": "Chocolate Pot",
-      "description": "Dark chocolate mousse, sea salt, and crisp hazelnut praline.",
-      "price": "9.00",
-      "image_url": "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=900&q=80",
+      "category": 1,
+      "name": "Salmon Sashimi (9 slices)",
+      "description": "Nine slices of fresh salmon, simply served with soy and wasabi.",
+      "price": "13.00",
+      "image_url": "https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=900&q=80",
       "is_available": true,
       "created_at": "2026-01-01T12:00:00Z"
     }
@@ -93,10 +93,10 @@
     "pk": 6,
     "fields": {
       "category": 3,
-      "name": "Lemon Olive Oil Cake",
-      "description": "Light citrus cake, crème fraîche, and market berries.",
-      "price": "8.50",
-      "image_url": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80",
+      "name": "Mochi Ice Cream (3 pieces)",
+      "description": "Three soft rice cakes filled with cool, creamy ice cream.",
+      "price": "6.50",
+      "image_url": "",
       "is_available": true,
       "created_at": "2026-01-01T12:00:00Z"
     }

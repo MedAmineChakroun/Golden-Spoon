@@ -1,11 +1,11 @@
 {% extends 'base.html' %}
-{% block title %}Our menu | Golden Spoon{% endblock %}
+{% block title %}Our menu | Golden Sticks{% endblock %}
 {% block content %}
-<section class="page-banner"><div class="container"><span class="eyebrow eyebrow-light">Fresh from the kitchen</span><h1>Our menu</h1><p>Seasonal produce, considered cooking, and something for every appetite.</p></div></section>
+<section class="page-banner"><div class="container"><span class="eyebrow eyebrow-light">Fresh from the sushi counter</span><h1>Our menu</h1><p>Fresh fish, seasoned rice and thoughtful rolls for every appetite.</p></div></section>
 <section class="section-space">
     <div class="container">
         <div class="filter-row">
-            <a class="filter-pill {% if not selected_category %}active{% endif %}" href="{% url 'menu_list' %}">All dishes</a>
+            <a class="filter-pill {% if not selected_category %}active{% endif %}" href="{% url 'menu_list' %}">All sushi</a>
             {% for category in categories %}
                 <a class="filter-pill {% if selected_category == category.pk|stringformat:'s' %}active{% endif %}" href="{% url 'menu_list' %}?category={{ category.pk }}">{{ category.name }}</a>
             {% endfor %}

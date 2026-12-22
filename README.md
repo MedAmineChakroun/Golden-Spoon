@@ -1,6 +1,6 @@
-# Golden Spoon — Django restaurant project
+# Golden Sticks — Django sushi restaurant project
 
-A small server-rendered restaurant website built with Django, SQLite, Django templates, and Bootstrap 5. It has exactly four custom apps: `accounts`, `menu`, `reservations`, and `dashboard`.
+A small server-rendered sushi restaurant website built with Django, SQLite, Django templates, and Bootstrap 5. It has exactly four custom apps: `accounts`, `menu`, `reservations`, and `dashboard`.
 
 ## Run locally (Windows PowerShell)
 
