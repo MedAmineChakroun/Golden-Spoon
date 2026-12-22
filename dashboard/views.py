@@ -20,7 +20,11 @@ def home(request):
             'menu_item_count': MenuItem.objects.count(),
             'reservation_count': Reservation.objects.count(),
             'upcoming_reservations': Reservation.objects.filter(
-                reservation_date__gte=timezone.localdate()
+                reservation_date__gte=timezone.localdate(),
+                status__in=(
+                    Reservation.Status.PENDING,
+                    Reservation.Status.CONFIRMED,
+                ),
             ).select_related('user')[:5],
         },
     )
