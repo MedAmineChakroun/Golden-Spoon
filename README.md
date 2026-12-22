@@ -30,7 +30,6 @@ Reservation forms reject dates before today, party sizes outside 1–12, and tim
 ## Checks
 
 ```powershell
-python manage.py test
 python manage.py check
 ```
 

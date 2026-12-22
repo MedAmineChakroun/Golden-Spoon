@@ -1,4 +1,4 @@
-from django.db import models
+from datetime import datetime
 
 # Create your models here.
 from datetime import time
@@ -11,6 +11,12 @@ from django.utils import timezone
 
 
 class Reservation(models.Model):
+    class Status(models.TextChoices):
+        PENDING = 'pending', 'Pending'
+        CONFIRMED = 'confirmed', 'Confirmed'
+        CANCELLED = 'cancelled', 'Cancelled'
+        NO_SHOW = 'no_show', 'No-show'
+
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -22,6 +28,11 @@ class Reservation(models.Model):
         validators=[MinValueValidator(1), MaxValueValidator(12)]
     )
     special_requests = models.CharField(max_length=300, blank=True)
+    status = models.CharField(
+        max_length=10,
+        choices=Status.choices,
+        default=Status.PENDING,
+    )
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
@@ -40,3 +51,13 @@ class Reservation(models.Model):
             raise ValidationError(
                 {'reservation_time': 'Reservations are available from 11:00 to 22:00.'}
             )
+
+    @property
+    def booking_datetime(self):
+        booking_datetime = datetime.combine(
+            self.reservation_date,
+            self.reservation_time,
+        )
+        if timezone.is_aware(timezone.now()):
+            return timezone.make_aware(booking_datetime, timezone.get_current_timezone())
+        return booking_datetime

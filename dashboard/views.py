@@ -32,8 +32,50 @@ def manage_reservations(request):
     return render(
         request,
         'dashboard/manage_reservations.html',
-        {'reservations': reservations},
+        {'reservations': reservations, 'now': timezone.now()},
     )
+
+
+@staff_member_required
+def reservation_confirm(request, pk):
+    if request.method != 'POST':
+        return redirect('manage_reservations')
+    reservation = get_object_or_404(Reservation, pk=pk)
+    reservation.status = Reservation.Status.CONFIRMED
+    reservation.save(update_fields=('status',))
+    messages.success(request, 'Reservation confirmed.')
+    return redirect('manage_reservations')
+
+
+@staff_member_required
+def reservation_cancel(request, pk):
+    if request.method != 'POST':
+        return redirect('manage_reservations')
+    reservation = get_object_or_404(Reservation, pk=pk)
+    reservation.status = Reservation.Status.CANCELLED
+    reservation.save(update_fields=('status',))
+    messages.success(request, 'Reservation cancelled.')
+    return redirect('manage_reservations')
+
+
+@staff_member_required
+def reservation_no_show(request, pk):
+    if request.method != 'POST':
+        return redirect('manage_reservations')
+    reservation = get_object_or_404(Reservation, pk=pk)
+    if (
+        reservation.status != Reservation.Status.CONFIRMED
+        or reservation.booking_datetime >= timezone.now()
+    ):
+        messages.error(
+            request,
+            'No-show is only allowed for a confirmed booking whose time has passed.',
+        )
+        return redirect('manage_reservations')
+    reservation.status = Reservation.Status.NO_SHOW
+    reservation.save(update_fields=('status',))
+    messages.success(request, 'Reservation marked as no-show.')
+    return redirect('manage_reservations')
 
 
 @staff_member_required

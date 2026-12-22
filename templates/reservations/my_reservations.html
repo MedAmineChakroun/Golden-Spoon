@@ -7,15 +7,20 @@
         <div class="section-heading"><h2>Your bookings</h2><a class="btn btn-primary rounded-pill px-4" href="{% url 'reservation_create' %}">Make a reservation</a></div>
         <div class="table-responsive">
             <table class="table restaurant-table align-middle">
-                <thead><tr><th>Date</th><th>Time</th><th>Guests</th><th>Requests</th><th></th></tr></thead>
+                <thead><tr><th>Date</th><th>Time</th><th>Guests</th><th>Requests</th><th>Status</th><th></th></tr></thead>
                 <tbody>
                 {% for reservation in reservations %}
                     <tr>
-                        <td>{{ reservation.reservation_date|date:'D, j M Y' }}</td><td>{{ reservation.reservation_time|time:'H:i' }}</td><td>{{ reservation.guests }}</td><td>{{ reservation.special_requests|default:'—' }}</td>
-                        <td class="text-nowrap"><a class="table-link" href="{% url 'reservation_update' reservation.pk %}">Edit</a><a class="table-link danger-link ms-3" href="{% url 'reservation_delete' reservation.pk %}">Cancel</a></td>
+                        <td>{{ reservation.reservation_date|date:'D, j M Y' }}</td><td>{{ reservation.reservation_time|time:'H:i' }}</td><td>{{ reservation.guests }}</td><td>{{ reservation.special_requests|default:'—' }}</td><td>{{ reservation.get_status_display }}</td>
+                        <td class="text-nowrap">
+                            {% if reservation.status != 'cancelled' and reservation.status != 'no_show' %}
+                                <a class="table-link" href="{% url 'reservation_update' reservation.pk %}">Edit</a>
+                                <a class="table-link danger-link ms-3" href="{% url 'reservation_delete' reservation.pk %}">Cancel</a>
+                            {% endif %}
+                        </td>
                     </tr>
                 {% empty %}
-                    <tr><td colspan="5" class="empty-table">You have no reservations yet. We’d love to see you.</td></tr>
+                    <tr><td colspan="6" class="empty-table">You have no reservations yet. We’d love to see you.</td></tr>
                 {% endfor %}
                 </tbody>
             </table>

@@ -15,4 +15,19 @@ urlpatterns = [
         views.reservation_delete,
         name='admin_reservation_delete',
     ),
+    path(
+        'reservations/<int:pk>/confirm/',
+        views.reservation_confirm,
+        name='admin_reservation_confirm',
+    ),
+    path(
+        'reservations/<int:pk>/cancel/',
+        views.reservation_cancel,
+        name='admin_reservation_cancel',
+    ),
+    path(
+        'reservations/<int:pk>/no-show/',
+        views.reservation_no_show,
+        name='admin_reservation_no_show',
+    ),
 ]

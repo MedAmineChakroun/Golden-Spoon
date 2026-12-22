@@ -41,10 +41,25 @@ def reservation_create(request):
 @login_required
 def reservation_update(request, pk):
     reservation = get_object_or_404(Reservation, pk=pk, user=request.user)
+    if reservation.status in (Reservation.Status.CANCELLED, Reservation.Status.NO_SHOW):
+        messages.error(request, 'Cancelled or no-show reservations cannot be edited.')
+        return redirect('my_reservations')
+
+    original_date = reservation.reservation_date
+    original_time = reservation.reservation_time
+    original_guests = reservation.guests
+
     if request.method == 'POST':
         form = ReservationForm(request.POST, instance=reservation)
         if form.is_valid():
-            form.save()
+            updated_reservation = form.save(commit=False)
+            if (
+                updated_reservation.reservation_date != original_date
+                or updated_reservation.reservation_time != original_time
+                or updated_reservation.guests != original_guests
+            ):
+                updated_reservation.status = Reservation.Status.PENDING
+            updated_reservation.save()
             messages.success(request, 'Your reservation has been updated.')
             return redirect('my_reservations')
     else:
@@ -59,8 +74,13 @@ def reservation_update(request, pk):
 @login_required
 def reservation_delete(request, pk):
     reservation = get_object_or_404(Reservation, pk=pk, user=request.user)
+    if reservation.status in (Reservation.Status.CANCELLED, Reservation.Status.NO_SHOW):
+        messages.error(request, 'This reservation can no longer be cancelled.')
+        return redirect('my_reservations')
+
     if request.method == 'POST':
-        reservation.delete()
+        reservation.status = Reservation.Status.CANCELLED
+        reservation.save(update_fields=('status',))
         messages.success(request, 'Your reservation has been cancelled.')
         return redirect('my_reservations')
     return render(
