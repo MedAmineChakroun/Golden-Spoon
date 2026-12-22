@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} | Golden Spoon{% endblock %}
+{% block content %}
+<section class="auth-section">
+    <div class="auth-card form-card">
+        <span class="eyebrow">Staff area</span><h1>{{ title }}</h1>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-row"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{{ field.errors }}</div>
+            {% endfor %}
+            <button class="btn btn-primary rounded-pill px-4 py-3" type="submit">Save dish</button>
+            <a class="btn btn-outline-secondary rounded-pill px-4 py-3 ms-2" href="{% url 'manage_menu' %}">Cancel</a>
+        </form>
+    </div>
+</section>
+{% endblock %}

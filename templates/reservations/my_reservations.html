@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}My reservations | Golden Spoon{% endblock %}
+{% block content %}
+<section class="page-banner"><div class="container"><span class="eyebrow eyebrow-light">Your table</span><h1>My reservations</h1><p>Plans change. You can update or cancel your booking here.</p></div></section>
+<section class="section-space">
+    <div class="container">
+        <div class="section-heading"><h2>Your bookings</h2><a class="btn btn-primary rounded-pill px-4" href="{% url 'reservation_create' %}">Make a reservation</a></div>
+        <div class="table-responsive">
+            <table class="table restaurant-table align-middle">
+                <thead><tr><th>Date</th><th>Time</th><th>Guests</th><th>Requests</th><th></th></tr></thead>
+                <tbody>
+                {% for reservation in reservations %}
+                    <tr>
+                        <td>{{ reservation.reservation_date|date:'D, j M Y' }}</td><td>{{ reservation.reservation_time|time:'H:i' }}</td><td>{{ reservation.guests }}</td><td>{{ reservation.special_requests|default:'—' }}</td>
+                        <td class="text-nowrap"><a class="table-link" href="{% url 'reservation_update' reservation.pk %}">Edit</a><a class="table-link danger-link ms-3" href="{% url 'reservation_delete' reservation.pk %}">Cancel</a></td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="5" class="empty-table">You have no reservations yet. We’d love to see you.</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+{% endblock %}

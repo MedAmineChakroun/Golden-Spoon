@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Log in | Golden Spoon{% endblock %}
+{% block content %}
+<section class="auth-section">
+    <div class="auth-card">
+        <span class="eyebrow">Welcome back</span>
+        <h1>Log in</h1>
+        <p class="muted-copy">Good to have you at our table again.</p>
+        <form method="post">
+            {% csrf_token %}
+            {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+            <div class="form-row"><label for="{{ form.username.id_for_label }}">Username</label>{{ form.username }}{{ form.username.errors }}</div>
+            <div class="form-row"><label for="{{ form.password.id_for_label }}">Password</label>{{ form.password }}{{ form.password.errors }}</div>
+            <input type="hidden" name="next" value="{{ next }}">
+            <button class="btn btn-primary rounded-pill w-100 py-3 mt-2" type="submit">Log in</button>
+        </form>
+        <p class="auth-switch">New here? <a href="{% url 'register' %}">Create an account</a></p>
+    </div>
+</section>
+{% endblock %}

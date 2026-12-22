@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} | Golden Spoon{% endblock %}
+{% block content %}
+<section class="auth-section">
+    <div class="auth-card form-card">
+        <span class="eyebrow">A place at our table</span>
+        <h1>{{ title }}</h1>
+        <p class="muted-copy">We welcome reservations daily between 11:00 and 22:00, for parties of 1 to 12.</p>
+        <form method="post">
+            {% csrf_token %}
+            {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+            {% for field in form %}
+                <div class="form-row">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}<div class="form-help">{{ field.help_text }}</div>{% endif %}
+                    {{ field.errors }}
+                </div>
+            {% endfor %}
+            <button class="btn btn-primary rounded-pill px-4 py-3" type="submit">Save reservation</button>
+            {% if user.is_staff %}
+                <a class="btn btn-outline-secondary rounded-pill px-4 py-3 ms-2" href="{% url 'manage_reservations' %}">Cancel</a>
+            {% else %}
+                <a class="btn btn-outline-secondary rounded-pill px-4 py-3 ms-2" href="{% url 'my_reservations' %}">Cancel</a>
+            {% endif %}
+        </form>
+    </div>
+</section>
+{% endblock %}
